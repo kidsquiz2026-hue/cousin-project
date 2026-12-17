@@ -1038,9 +1038,12 @@ button.stat-card:active, a.stat-card:active { transform: scale(.992); }
 
 /* Dashboard spacing */
 #dashboard {
-    display: flex;
     flex-direction: column;
     gap: 0;
+}
+
+#dashboard.active {
+    display: flex;
 }
 
 #dashboard > .welcome-row {

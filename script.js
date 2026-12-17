@@ -25,12 +25,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const load = (key, fallback = []) => {
         try {
             const value = JSON.parse(localStorage.getItem(key));
-            return value ?? fallback;
+            return Array.isArray(value) ? value : fallback;
         } catch {
             return fallback;
         }
     };
-    const store = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+    const store = (key, value) => {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch {
+            return false;
+        }
+    };
 
     let projects = load("twinbyteProjects");
     let tasks = load("twinbyteTasks");
@@ -93,11 +100,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setTheme(theme) {
         document.documentElement.dataset.theme = theme;
-        localStorage.setItem("twinbyteTheme", theme);
+        try { localStorage.setItem("twinbyteTheme", theme); } catch {}
         const icon = $("i", themeToggle);
         if (icon) icon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon";
     }
-    setTheme(localStorage.getItem("twinbyteTheme") || "light");
+    let savedTheme = "light";
+    try { savedTheme = localStorage.getItem("twinbyteTheme") || "light"; } catch {}
+    setTheme(savedTheme);
     function toggleTheme() {
         setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
     }
@@ -193,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // PROJECTS + PROJECT ROOMS
-    function saveProjects() { store("twinbyteProjects", projects); }
+    function saveProjects() { return store("twinbyteProjects", projects); }
     function updateProjectSelects() {
         const options = `<option value="">No project</option>` + projects.map(p =>
             `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join("");
@@ -201,7 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("#noteProject").innerHTML = options;
     }
     function renderProjects() {
-        projectCount.textContent = projects.length;
+        if (projectCount) projectCount.textContent = projects.length;
         updateProjectSelects();
         if (!projects.length) {
             projectGrid.innerHTML = `<div class="empty-project"><div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div><h3>Your workspace is ready.</h3><p>Create your first project and start building something great.</p><button class="primary-button" id="emptyAddProject"><i class="fa-solid fa-plus"></i> Create first project</button></div>`;
@@ -288,7 +297,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (!currentProject) return;
                 currentProject.files = currentProject.files || [];
                 currentProject.files.push({ name: file.name, type: file.type, size: file.size, dataUrl: reader.result });
-                saveProjects();
+                if (!saveProjects()) {
+                    currentProject.files.pop();
+                    showToast("Browser storage is full. Remove a file or choose a smaller one.");
+                    return;
+                }
                 addActivity(`Attached ${file.name} to ${currentProject.name}`, "fa-paperclip");
                 showToast("File attached to project!");
                 openProjectRoom(activeProjectId);
