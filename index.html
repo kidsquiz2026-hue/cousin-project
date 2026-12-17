@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>TwinByte — Your Digital Space</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="brand" data-page="dashboard">
+            <div class="brand-icon"><i class="fa-solid fa-code"></i></div>
+            <span>Twin<span class="brand-accent">Byte</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </button>
+            <button class="nav-link" data-page="games">
+                <i class="fa-solid fa-gamepad"></i><span>Games</span>
+            </button>
+            <button class="nav-link" data-page="challenges">
+                <i class="fa-solid fa-bolt"></i><span>Challenges</span>
+            </button>
+            <button class="nav-link" data-page="projects">
+                <i class="fa-solid fa-folder-open"></i><span>Projects</span>
+            </button>
+        </nav>
+
+        <div class="workspace-label second-label">SOCIAL</div>
+
+        <nav class="navigation">
+            <button class="nav-link" data-page="friends">
+                <i class="fa-solid fa-users"></i><span>Friends</span>
+            </button>
+            <button class="nav-link" data-page="leaderboard">
+                <i class="fa-solid fa-ranking-star"></i><span>Leaderboard</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="workspace-label">PERSONAL</div>
+            <button class="nav-link" data-page="profile">
+                <i class="fa-regular fa-user"></i><span>My Profile</span>
+            </button>
+            <button class="nav-link" data-page="settings">
+                <i class="fa-solid fa-gear"></i><span>Settings</span>
+            </button>
+
+            <div class="sidebar-user">
+                <div class="avatar">Y</div>
+                <div class="user-details">
+                    <strong>Your Account</strong>
+                    <span>Workspace member</span>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <strong id="breadcrumbPage">Dashboard</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="themeToggle" title="Switch theme" aria-label="Switch theme">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+                <button class="profile-button" data-page="profile">
+                    <span class="avatar small">Y</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <section class="page active" id="dashboard">
+                <div class="welcome-row">
+                    <div>
+                        <div class="eyebrow">YOUR DIGITAL SPACE</div>
+                        <h1>Welcome to TwinByte<span class="blue-dot">.</span></h1>
+                        <p class="subtitle">A place to create, explore, play, and build something extraordinary.</p>
+                    </div>
+                    <button class="primary-button" data-page="projects">
+                        <i class="fa-solid fa-plus"></i> New project
+                    </button>
+                </div>
+
+                <div class="hero-card">
+                    <div class="hero-content">
+                        <span class="hero-tag"><i class="fa-solid fa-sparkles"></i> YOUR SHARED SPACE</span>
+                        <h2>Two minds.<br>One digital universe.</h2>
+                        <p>Big ideas start somewhere. Make something great together.</p>
+                        <button class="hero-button" data-page="projects">
+                            Explore your workspace <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="hero-art">
+                        <div class="orbit orbit-one"></div>
+                        <div class="orbit orbit-two"></div>
+                        <div class="orbit-center"><i class="fa-solid fa-code"></i></div>
+                        <div class="orbit-node node-one"><i class="fa-solid fa-lightbulb"></i></div>
+                        <div class="orbit-node node-two"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="orbit-node node-three"><i class="fa-solid fa-rocket"></i></div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your workspace</h2>
+                        <p>Everything you need, all in one place.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-folder-open"></i></div>
+                        <span>Projects</span>
+                        <strong id="projectCount">0</strong>
+                        <small>Your creative workspace</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-gamepad"></i></div>
+                        <span>Games</span>
+                        <strong>3</strong>
+                        <small>Ready to explore</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-bolt"></i></div>
+                        <span>Challenges</span>
+                        <strong>3</strong>
+                        <small>Available activities</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
+                        <span>Workspace members</span>
+                        <strong>2</strong>
+                        <small>Your creative team</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="content-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Quick access</h2>
+                                <p>Jump into something fun.</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-grid">
+                            <button class="quick-card" data-page="games">
+                                <div class="quick-icon blue"><i class="fa-solid fa-gamepad"></i></div>
+                                <strong>Explore games</strong>
+                                <span>Find something to play</span>
+                                <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                            </button>
+                            <button class="quick-card" data-page="challenges">
+                                <div class="quick-icon orange"><i class="fa-solid fa-bolt"></i></div>
+                                <strong>View challenges</strong>
+                                <span>Try something new</span>
+                                <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                            </button>
+                            <button class="quick-card" data-page="projects">
+                                <div class="quick-icon purple"><i class="fa-solid fa-code"></i></div>
+                                <strong>Your projects</strong>
+                                <span>Build your next idea</span>
+                                <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                            </button>
+                            <button class="quick-card" data-page="leaderboard">
+                                <div class="quick-icon green"><i class="fa-solid fa-ranking-star"></i></div>
+                                <strong>Leaderboard</strong>
+                                <span>See the rankings</span>
+                                <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="content-panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Workspace activity</h2>
+                                <p>Your latest updates.</p>
+                            </div>
+                        </div>
+                        <div id="activityList" class="activity-list">
+                            <div class="empty-activity">
+                                <i class="fa-regular fa-clock"></i>
+                                <strong>No activity yet</strong>
+                                <span>Your activity will appear here.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="games">
+                <div class="page-heading">
+                    <div class="eyebrow">PLAY TOGETHER</div>
+                    <h1>Games<span class="blue-dot">.</span></h1>
+                    <p class="subtitle">Take a break, challenge each other, and have fun.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-art art-blue"><i class="fa-solid fa-chess"></i></div>
+                        <div class="feature-info">
+                            <span class="category">STRATEGY</span>
+                            <h3>Chess Arena</h3>
+                            <p>Put your strategy and planning skills to the test.</p>
+                            <button class="outline-button demo-button">Coming soon</button>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-art art-purple"><i class="fa-solid fa-brain"></i></div>
+                        <div class="feature-info">
+                            <span class="category">BRAIN GAMES</span>
+                            <h3>Quiz Battle</h3>
+                            <p>Test your knowledge and see who scores higher.</p>
+                            <button class="outline-button demo-button">Coming soon</button>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-art art-orange"><i class="fa-solid fa-puzzle-piece"></i></div>
+                        <div class="feature-info">
+                            <span class="category">PUZZLES</span>
+                            <h3>Logic Lab</h3>
+                            <p>Solve interesting puzzles and sharpen your thinking.</p>
+                            <button class="outline-button demo-button">Coming soon</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page" id="challenges">
+                <div class="page-heading">
+                    <div class="eyebrow">TRY SOMETHING NEW</div>
+                    <h1>Challenges<span class="blue-dot">.</span></h1>
+                    <p class="subtitle">Little challenges. Big ideas.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-art art-blue"><i class="fa-solid fa-code"></i></div>
+                        <div class="feature-info">
+                            <span class="category">CODING</span>
+                            <h3>Build a Website</h3>
+                            <p>Design and create an original website.</p>
+                            <button class="outline-button demo-button">Coming soon</button>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-art art-purple"><i class="fa-solid fa-lightbulb"></i></div>
+                        <div class="feature-info">
+                            <span class="category">CREATIVITY</span>
+                            <h3>Idea Challenge</h3>
+                            <p>Come up with an interesting new invention.</p>
+                            <button class="outline-button demo-button">Coming soon</button>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-art art-green"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="feature-info">
+                            <span class="category">LOGIC</span>
+                            <h3>Speed Challenge</h3>
+                            <p>Test how quickly you can solve a problem.</p>
+                            <button class="outline-button demo-button">Coming soon</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page" id="projects">
+                <div class="welcome-row">
+                    <div class="page-heading">
+                        <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+                        <h1>Projects<span class="blue-dot">.</span></h1>
+                        <p class="subtitle">Every great creation starts with an idea.</p>
+                    </div>
+                    <button class="primary-button" id="addProject">
+                        <i class="fa-solid fa-plus"></i> New project
+                    </button>
+                </div>
+                <div class="project-grid" id="projectGrid">
+                    <div class="empty-project">
+                        <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+                        <h3>Your workspace is ready.</h3>
+                        <p>Create your first project and start building something great.</p>
+                        <button class="primary-button" id="emptyAddProject">
+                            <i class="fa-solid fa-plus"></i> Create first project
+                        </button>
+                    </div>
+                </div>
+                <p class="storage-note"><i class="fa-solid fa-circle-info"></i> Projects are currently saved only in this browser. Shared online storage will be added later.</p>
+            </section>
+
+            <section class="page" id="friends">
+                <div class="page-heading">
+                    <div class="eyebrow">YOUR TEAM</div>
+                    <h1>Friends<span class="blue-dot">.</span></h1>
+                    <p class="subtitle">The people you create and explore with.</p>
+                </div>
+                <div class="content-panel friend-card">
+                    <div class="friend-avatar">C</div>
+                    <div class="friend-info">
+                        <h3>Your Cousin</h3>
+                        <p>Creative Director · Tennessee</p>
+                        <span class="status"><span></span> Team member</span>
+                    </div>
+                    <span class="member-label">Workspace member</span>
+                </div>
+                <p class="storage-note">This is a local preview. Your cousin will need an account and shared online data before this connection becomes real.</p>
+            </section>
+
+            <section class="page" id="leaderboard">
+                <div class="page-heading">
+                    <div class="eyebrow">FRIENDLY COMPETITION</div>
+                    <h1>Leaderboard<span class="blue-dot">.</span></h1>
+                    <p class="subtitle">A place for friendly competition.</p>
+                </div>
+                <div class="content-panel">
+                    <div class="panel-heading"><div><h2>Workspace rankings</h2><p>Demo leaderboard</p></div></div>
+                    <div class="ranking-row">
+                        <span class="rank">01</span><div class="ranking-avatar">Y</div>
+                        <strong>You</strong><span class="ranking-role">Lead Developer</span><span class="ranking-score">—</span>
+                    </div>
+                    <div class="ranking-row">
+                        <span class="rank">02</span><div class="ranking-avatar cousin-avatar">C</div>
+                        <strong>Your Cousin</strong><span class="ranking-role">Creative Director</span><span class="ranking-score">—</span>
+                    </div>
+                    <p class="storage-note">Real scores and rankings will be added when we build the backend.</p>
+                </div>
+            </section>
+
+            <section class="page" id="profile">
+                <div class="page-heading">
+                    <div class="eyebrow">YOUR ACCOUNT</div>
+                    <h1>My Profile<span class="blue-dot">.</span></h1>
+                    <p class="subtitle">Your TwinByte identity.</p>
+                </div>
+                <div class="content-panel profile-card">
+                    <div class="large-avatar">Y</div>
+                    <h2>Your Account</h2>
+                    <p>Lead Developer</p>
+                    <span class="profile-chip">TwinByte workspace member</span>
+                    <p class="storage-note">This is a local demo profile. Account registration will come later.</p>
+                </div>
+            </section>
+
+            <section class="page" id="settings">
+                <div class="page-heading">
+                    <div class="eyebrow">PREFERENCES</div>
+                    <h1>Settings<span class="blue-dot">.</span></h1>
+                    <p class="subtitle">Make TwinByte feel like your own.</p>
+                </div>
+                <div class="content-panel settings-panel">
+                    <div class="setting-row">
+                        <div class="setting-icon"><i class="fa-solid fa-palette"></i></div>
+                        <div class="setting-description"><strong>Appearance</strong><span>Choose your preferred theme.</span></div>
+                        <button class="outline-button" id="settingsTheme">Switch theme</button>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="setting-description"><strong>Platform</strong><span>TwinByte frontend preview · Version 1.0</span></div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-icon"><i class="fa-solid fa-cloud"></i></div>
+                        <div class="setting-description"><strong>Online storage</strong><span>Not connected yet. Backend integration is planned.</span></div>
+                        <span class="coming-label">Planned</span>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 TwinByte</span>
+                <span>Two minds. One digital universe.</span>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="projectModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">WORKSPACE</span><h2>Create a project</h2></div>
+            <button class="icon-button" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="projectForm">
+            <label for="projectName">Project name</label>
+            <input id="projectName" type="text" maxlength="50" placeholder="e.g. My first game" required>
+            <label for="projectDescription">Description</label>
+            <textarea id="projectDescription" maxlength="160" placeholder="What are you planning to create?"></textarea>
+            <div class="modal-actions">
+                <button type="button" class="outline-button" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-button">Create project</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMessage">Done!</span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
