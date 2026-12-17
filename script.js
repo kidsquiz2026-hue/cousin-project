@@ -126,6 +126,72 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.key === "Escape") [projectModal, taskModal, noteModal, roomModal].forEach(modal => modal.classList.remove("show"));
     });
 
+    // DASHBOARD OVERVIEW
+    function formatDashboardDate(dateString) {
+        if (!dateString) return "No due date";
+        const date = new Date(`${dateString}T00:00:00`);
+        return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+
+    function renderDashboard() {
+        const projectCount = $("#dashboardProjectCount");
+        const taskCount = $("#dashboardTaskCount");
+        const completedCount = $("#dashboardCompletedCount");
+        const noteCount = $("#dashboardNoteCount");
+        if (projectCount) projectCount.textContent = projects.length;
+        if (taskCount) taskCount.textContent = tasks.length;
+        if (completedCount) completedCount.textContent = tasks.filter(task => task.status === "done").length;
+        if (noteCount) noteCount.textContent = notes.length;
+
+        const recentProjects = $("#dashboardRecentProjects");
+        if (recentProjects) {
+            recentProjects.innerHTML = projects.length ? [...projects]
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                .slice(0, 4).map(project => `
+                    <button class="dashboard-project-row" data-dashboard-project="${escapeHTML(project.id)}">
+                        <span class="dashboard-row-icon"><i class="fa-solid fa-folder"></i></span>
+                        <span class="dashboard-row-copy"><strong>${escapeHTML(project.name)}</strong><small>${escapeHTML(project.description || "Project workspace")}</small></span>
+                        <i class="fa-solid fa-chevron-right dashboard-row-arrow"></i>
+                    </button>`).join("")
+                : `<div class="dashboard-empty"><i class="fa-regular fa-folder-open"></i><strong>No projects yet</strong><span>Create a project to see it here.</span></div>`;
+        }
+
+        const myTasks = $("#dashboardMyTasks");
+        if (myTasks) {
+            const openTasks = tasks.filter(task => task.status !== "done")
+                .sort((a, b) => {
+                    if (!a.dueDate) return 1;
+                    if (!b.dueDate) return -1;
+                    return a.dueDate.localeCompare(b.dueDate);
+                }).slice(0, 5);
+            myTasks.innerHTML = openTasks.length ? openTasks.map(task => `
+                <div class="dashboard-task-row">
+                    <span class="dashboard-status-dot ${task.status === "doing" ? "in-progress" : "to-do"}"></span>
+                    <span class="dashboard-row-copy"><strong>${escapeHTML(task.title)}</strong><small>${task.status === "doing" ? "In progress" : "To do"} · ${escapeHTML(task.assignee || "Unassigned")}</small></span>
+                    ${task.dueDate ? `<small class="dashboard-row-date">${formatDashboardDate(task.dueDate)}</small>` : ""}
+                </div>`).join("")
+                : `<div class="dashboard-empty"><i class="fa-solid fa-check-circle"></i><strong>You're all caught up</strong><span>There are no unfinished tasks.</span></div>`;
+        }
+
+        const deadlines = $("#dashboardDeadlines");
+        if (deadlines) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const datedTasks = tasks.filter(task => task.dueDate && task.status !== "done")
+                .sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 5);
+            deadlines.innerHTML = datedTasks.length ? datedTasks.map(task => {
+                const due = new Date(`${task.dueDate}T00:00:00`);
+                const overdue = due < today;
+                const project = projects.find(item => String(item.id) === String(task.projectId));
+                return `<div class="dashboard-deadline-row ${overdue ? "is-overdue" : ""}">
+                    <span class="deadline-date"><strong>${due.toLocaleDateString(undefined, { day: "numeric" })}</strong><small>${due.toLocaleDateString(undefined, { month: "short" })}</small></span>
+                    <span class="dashboard-row-copy"><strong>${escapeHTML(task.title)}</strong><small>${escapeHTML(project?.name || "General task")} · ${escapeHTML(task.assignee || "Unassigned")}</small></span>
+                    <span class="deadline-label">${overdue ? "Overdue" : formatDashboardDate(task.dueDate)}</span>
+                </div>`;
+            }).join("") : `<div class="dashboard-empty"><i class="fa-regular fa-calendar-check"></i><strong>No upcoming deadlines</strong><span>Add due dates to your tasks to track them here.</span></div>`;
+        }
+    }
+
     // PROJECTS + PROJECT ROOMS
     function saveProjects() { store("twinbyteProjects", projects); }
     function updateProjectSelects() {
@@ -165,6 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
         projects.unshift(project);
         saveProjects();
         renderProjects();
+        renderDashboard();
         addActivity(`Created project: ${name}`, "fa-folder-plus");
         closeModal(projectModal, projectForm);
         showToast("Project created successfully!");
@@ -241,6 +308,13 @@ document.addEventListener("DOMContentLoaded", () => {
             openProjectRoom(event.target.dataset.openProject);
         }
     });
+    const dashboardRecentProjects = $("#dashboardRecentProjects");
+    if (dashboardRecentProjects) {
+        dashboardRecentProjects.addEventListener("click", event => {
+            const row = event.target.closest("[data-dashboard-project]");
+            if (row) openProjectRoom(row.dataset.dashboardProject);
+        });
+    }
     $("#closeRoomModal").addEventListener("click", () => roomModal.classList.remove("show"));
 
     // TEAM TASK BOARD
@@ -284,6 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         saveTasks();
         renderTasks();
+        renderDashboard();
         closeModal(taskModal, taskForm);
         showToast(editingTaskId ? "Task updated!" : "Task created!");
         editingTaskId = null;
@@ -357,6 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tasks = tasks.filter(t => t.id !== task.id);
             saveTasks();
             renderTasks();
+            renderDashboard();
             addActivity(`Deleted task: ${task.title}`, "fa-trash");
             showToast("Task deleted.");
         }
@@ -370,6 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
         task.updatedAt = Date.now();
         saveTasks();
         renderTasks();
+        renderDashboard();
         addActivity(`Moved task "${task.title}" to ${select.options[select.selectedIndex].text}`, "fa-list-check");
     });
 
@@ -405,6 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         saveNotes();
         renderNotes();
+        renderDashboard();
         closeModal(noteModal, noteForm);
         showToast(editingNoteId ? "Note updated!" : "Note saved!");
         editingNoteId = null;
@@ -443,6 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
             notes = notes.filter(n => n.id !== note.id);
             saveNotes();
             renderNotes();
+            renderDashboard();
             addActivity(`Deleted note: ${note.title}`, "fa-trash");
             showToast("Note deleted.");
         }
@@ -455,5 +534,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProjects();
     renderTasks();
     renderNotes();
+    renderDashboard();
     renderActivity();
 });

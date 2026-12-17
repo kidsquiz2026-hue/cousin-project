@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -134,18 +133,30 @@
                     </div>
                 </div>
 
-                <div class="stats-grid">
+                <div class="stats-grid dashboard-stats">
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="fa-solid fa-folder-open"></i></div>
                         <span>Projects</span>
-                        <strong id="projectCount">0</strong>
-                        <small>Your creative workspace</small>
+                        <strong id="dashboardProjectCount">0</strong>
+                        <small>Across your workspace</small>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
-                        <span>Workspace members</span>
-                        <strong>2</strong>
-                        <small>Your creative team</small>
+                        <div class="stat-icon purple"><i class="fa-solid fa-list-check"></i></div>
+                        <span>Total tasks</span>
+                        <strong id="dashboardTaskCount">0</strong>
+                        <small>Tasks created by your team</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                        <span>Completed tasks</span>
+                        <strong id="dashboardCompletedCount">0</strong>
+                        <small>Tasks marked complete</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-note-sticky"></i></div>
+                        <span>Shared notes</span>
+                        <strong id="dashboardNoteCount">0</strong>
+                        <small>Ideas saved in your workspace</small>
                     </div>
                 </div>
 
@@ -200,6 +211,37 @@
                                 <span>Your activity will appear here.</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-detail-grid">
+                    <div class="content-panel dashboard-list-panel">
+                        <div class="panel-heading">
+                            <div><h2>Recent projects</h2><p>Your latest workspaces.</p></div>
+                            <button class="text-action" data-page="projects">View all</button>
+                        </div>
+                        <div id="dashboardRecentProjects" class="dashboard-list">
+                            <div class="dashboard-empty">Your recent projects will appear here.</div>
+                        </div>
+                    </div>
+                    <div class="content-panel dashboard-list-panel">
+                        <div class="panel-heading">
+                            <div><h2>My tasks</h2><p>Work that still needs attention.</p></div>
+                            <button class="text-action" data-page="tasks">View all</button>
+                        </div>
+                        <div id="dashboardMyTasks" class="dashboard-list">
+                            <div class="dashboard-empty">Your tasks will appear here.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-panel dashboard-deadlines-panel">
+                    <div class="panel-heading">
+                        <div><h2>Upcoming deadlines</h2><p>Keep an eye on what's due next.</p></div>
+                        <button class="text-action" data-page="tasks">Open task board</button>
+                    </div>
+                    <div id="dashboardDeadlines" class="dashboard-list">
+                        <div class="dashboard-empty">Tasks with due dates will appear here.</div>
                     </div>
                 </div>
             </section>
