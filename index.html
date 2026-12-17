@@ -37,6 +37,12 @@
             <button class="nav-link" data-page="projects">
                 <i class="fa-solid fa-folder-open"></i><span>Projects</span>
             </button>
+            <button class="nav-link" data-page="tasks">
+                <i class="fa-solid fa-list-check"></i><span>Team Tasks</span>
+            </button>
+            <button class="nav-link" data-page="notes">
+                <i class="fa-solid fa-note-sticky"></i><span>Shared Notes</span>
+            </button>
         </nav>
 
         <div class="workspace-label second-label">SOCIAL</div>
@@ -195,6 +201,18 @@
                                 <span>See the rankings</span>
                                 <i class="fa-solid fa-arrow-right quick-arrow"></i>
                             </button>
+                            <button class="quick-card" data-page="tasks">
+                                <div class="quick-icon blue"><i class="fa-solid fa-list-check"></i></div>
+                                <strong>Team task board</strong>
+                                <span>Plan what to do next</span>
+                                <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                            </button>
+                            <button class="quick-card" data-page="notes">
+                                <div class="quick-icon purple"><i class="fa-solid fa-note-sticky"></i></div>
+                                <strong>Shared notes</strong>
+                                <span>Save ideas and plans</span>
+                                <i class="fa-solid fa-arrow-right quick-arrow"></i>
+                            </button>
                         </div>
                     </div>
 
@@ -311,7 +329,45 @@
                         </button>
                     </div>
                 </div>
-                <p class="storage-note"><i class="fa-solid fa-circle-info"></i> Projects are currently saved only in this browser. Shared online storage will be added later.</p>
+                <p class="storage-note"><i class="fa-solid fa-circle-info"></i> Project rooms, tasks, notes, and files are currently saved in this browser only. Online sharing will be added with the backend.</p>
+            </section>
+
+            <section class="page" id="tasks">
+                <div class="welcome-row">
+                    <div class="page-heading">
+                        <div class="eyebrow">PLAN THE WORK</div>
+                        <h1>Team Task Board<span class="blue-dot">.</span></h1>
+                        <p class="subtitle">Keep track of what needs to get done and who is handling it.</p>
+                    </div>
+                    <button class="primary-button" id="addTask"><i class="fa-solid fa-plus"></i> New task</button>
+                </div>
+                <div class="task-summary" id="taskSummary"></div>
+                <div class="task-toolbar">
+                    <div class="task-filters" id="taskFilters">
+                        <button class="filter-button active" data-filter="all">All tasks</button>
+                        <button class="filter-button" data-filter="todo">To do</button>
+                        <button class="filter-button" data-filter="doing">In progress</button>
+                        <button class="filter-button" data-filter="done">Completed</button>
+                    </div>
+                    <span class="small-muted">Tasks saved on this device</span>
+                </div>
+                <div class="task-board" id="taskBoard"></div>
+            </section>
+
+            <section class="page" id="notes">
+                <div class="welcome-row">
+                    <div class="page-heading">
+                        <div class="eyebrow">THINK IT. SAVE IT.</div>
+                        <h1>Shared Notes<span class="blue-dot">.</span></h1>
+                        <p class="subtitle">A space for ideas, plans, reminders, and things to build together.</p>
+                    </div>
+                    <button class="primary-button" id="addNote"><i class="fa-solid fa-plus"></i> New note</button>
+                </div>
+                <div class="notes-toolbar">
+                    <div class="search-field"><i class="fa-solid fa-magnifying-glass"></i><input id="noteSearch" type="search" placeholder="Search your notes..."></div>
+                    <span class="small-muted" id="noteCount">0 notes</span>
+                </div>
+                <div class="notes-grid" id="notesGrid"></div>
             </section>
 
             <section class="page" id="friends">
@@ -415,6 +471,66 @@
                 <button type="submit" class="primary-button">Create project</button>
             </div>
         </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="taskModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">TEAM WORKSPACE</span><h2 id="taskModalTitle">Create a task</h2></div>
+            <button class="icon-button" id="closeTaskModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="taskForm">
+            <label for="taskTitle">Task title</label>
+            <input id="taskTitle" type="text" maxlength="70" placeholder="e.g. Finish the homepage" required>
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" maxlength="300" placeholder="Add a few details..."></textarea>
+            <div class="form-two-columns">
+                <div><label for="taskAssignee">Assign to</label><select id="taskAssignee"><option value="You">You</option><option value="Your Cousin">Your Cousin</option><option value="Both">Both of you</option></select></div>
+                <div><label for="taskStatus">Status</label><select id="taskStatus"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Completed</option></select></div>
+            </div>
+            <div class="form-two-columns">
+                <div><label for="taskDueDate">Due date</label><input id="taskDueDate" type="date"></div>
+                <div><label for="taskProject">Project</label><select id="taskProject"><option value="">No project</option></select></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="outline-button" id="cancelTaskModal">Cancel</button>
+                <button type="submit" class="primary-button">Save task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="noteModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">IDEA SPACE</span><h2 id="noteModalTitle">Create a note</h2></div>
+            <button class="icon-button" id="closeNoteModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="noteForm">
+            <label for="noteTitle">Note title</label>
+            <input id="noteTitle" type="text" maxlength="70" placeholder="Give your note a title" required>
+            <label for="noteBody">Your note</label>
+            <textarea id="noteBody" class="note-editor" maxlength="3000" placeholder="Write your idea, plan, or reminder..." required></textarea>
+            <div class="form-two-columns">
+                <div><label for="noteColor">Note color</label><select id="noteColor"><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option><option value="orange">Orange</option></select></div>
+                <div><label for="noteProject">Related project</label><select id="noteProject"><option value="">No project</option></select></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="outline-button" id="cancelNoteModal">Cancel</button>
+                <button type="submit" class="primary-button">Save note</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="roomModal">
+    <div class="modal room-modal">
+        <div class="modal-header">
+            <div><span class="eyebrow">PROJECT ROOM</span><h2 id="roomTitle">Project workspace</h2></div>
+            <button class="icon-button" id="closeRoomModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="roomContent"></div>
     </div>
 </div>
 
